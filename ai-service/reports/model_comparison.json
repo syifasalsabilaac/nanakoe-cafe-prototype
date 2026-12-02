@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "model": "A_tfidf_word_logreg",
+      "cv_accuracy": 0.914,
+      "cv_macro_f1": 0.919,
+      "test_accuracy": 0.741,
+      "test_macro_f1": 0.745
+    },
+    {
+      "model": "B_tfidf_char_svm",
+      "cv_accuracy": 0.946,
+      "cv_macro_f1": 0.948,
+      "test_accuracy": 0.759,
+      "test_macro_f1": 0.771
+    },
+    {
+      "model": "C_tfidf_word_nb",
+      "cv_accuracy": 0.911,
+      "cv_macro_f1": 0.914,
+      "test_accuracy": 0.685,
+      "test_macro_f1": 0.683
+    }
+  ],
+  "best": {
+    "model": "B_tfidf_char_svm",
+    "cv_accuracy": 0.946,
+    "cv_macro_f1": 0.948,
+    "test_accuracy": 0.759,
+    "test_macro_f1": 0.771
+  }
+}

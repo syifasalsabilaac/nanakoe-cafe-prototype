@@ -1,0 +1,3 @@
+bhavuka-latin.woff2 — subset Latin dari font "Bhavuka" oleh Matt Heximer (10fourdesign.com),
+berbasis "Bellota" (Kemie Guaida). Lisensi: SIL Open Font License 1.1 — http://scripts.sil.org/OFL
+Berkshire Swash dimuat dari paket @fontsource/berkshire-swash (SIL OFL 1.1).

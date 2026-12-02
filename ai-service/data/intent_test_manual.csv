@@ -1,0 +1,55 @@
+text,intent
+"Kak, mau nanya, rawon rice soup itu berapaan ya?",tanya_produk
+Kalau mojito sparkling rasa apa saja yang tersedia?,tanya_produk
+Ada rekomendasi makanan yang tidak pedas untuk anak?,tanya_produk
+Saya pengen kopi yang creamy dan manis apa ya,tanya_produk
+Menu snack yang bisa buat sharing 4 orang apa?,tanya_produk
+Bulgogi ricebowl isinya daging sapi kah?,tanya_produk
+Untuk teh hangat ada pilihan apa saja?,tanya_produk
+Budget 25 ribu dapat minuman apa?,tanya_produk
+Extra shot espresso bisa ditambahkan ke latte?,tanya_produk
+Japanese coffee bisa dipesan hangat tidak?,tanya_produk
+Menu yang paling banyak dipesan apa kak,tanya_produk
+Spicy crispy chicken cheese itu pedasnya level berapa?,tanya_produk
+Lokasi persisnya di ruko mana ya?,info_cafe
+Hari Minggu tetap buka kah?,info_cafe
+Apakah semua makanannya halal?,info_cafe
+Kalau delivery ke Rungkut ongkirnya dihitung bagaimana?,info_cafe
+Bayarnya bisa pakai virtual account BCA?,info_cafe
+Kantor kami mau sewa tempat meeting buat 15 orang bisa?,info_cafe
+Akun instagramnya apa biar bisa follow?,info_cafe
+Sampai jam berapa cafenya beroperasi?,info_cafe
+Masakannya bebas MSG kah?,info_cafe
+Boleh minta nomor WA admin?,info_cafe
+Gimana caranya pesan lewat website ini?,pemesanan
+Saya sudah transfer tapi status masih menunggu pembayaran,pemesanan
+Tolong batalkan pesanan saya yang tadi,pemesanan
+Bisa pesan sekarang untuk diambil jam 7 malam?,pemesanan
+Pesanan NNK-261122-AB12 sudah diproses belum?,pemesanan
+Bisa pesan langsung dari chat ini aja nggak?,pemesanan
+Mau order buat acara kantor besok siang,pemesanan
+Kalau pesanan dibatalkan uangnya kembali gimana?,pemesanan
+Croissant yang saya terima gosong,keluhan
+Sudah satu jam pesanan belum datang juga,keluhan
+Kurirnya tidak sopan,keluhan
+Minuman saya kurang dingin dan rasanya hambar,keluhan
+Saya kecewa pesanan dibatalkan tanpa kabar,keluhan
+Refund saya belum masuk sampai sekarang,keluhan
+Porsi rendangnya kecil sekali untuk harga segitu,keluhan
+Websitenya error waktu saya bayar,keluhan
+Selamat sore min,sapaan
+Makasih banyak infonya kak,sapaan
+Halo apakah ada orang?,sapaan
+Siang kak,sapaan
+Oke terima kasih ya,sapaan
+"Hai, selamat datang ya",sapaan
+Siapa penemu bola lampu?,di_luar_konteks
+Tolong buatkan esai tentang perubahan iklim,di_luar_konteks
+Berapa kurs dolar hari ini?,di_luar_konteks
+Bisa bantu saya hitung pajak penghasilan?,di_luar_konteks
+Rekomendasi tempat wisata di Bali dong,di_luar_konteks
+Cara membuat rendang yang empuk bagaimana?,di_luar_konteks
+Siapa juara liga Inggris tahun lalu?,di_luar_konteks
+Kamu bisa ngobrol soal politik?,di_luar_konteks
+Ajarin saya main gitar,di_luar_konteks
+Cafe mana di Surabaya yang paling murah?,di_luar_konteks

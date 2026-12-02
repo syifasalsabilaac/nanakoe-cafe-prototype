@@ -1,0 +1,10 @@
+{
+  "_catatan": "Asumsi untuk analisis skenario (Pertanyaan 2). BUKAN data transaksi. Ganti nilai setelah diverifikasi.",
+  "komisi_pihak_ketiga_persen": 20,
+  "komisi_sumber": "Pernyataan narasumber (Hans Handaka) saat wawancara 26 Okt 2026: komisi platform pihak ketiga 'dapat mencapai 20%'. Belum diverifikasi dengan tagihan/laporan GoFood.",
+  "biaya_pembayaran_website_persen": 0.7,
+  "biaya_pembayaran_sumber": "PERLU_VERIFIKASI: perkiraan biaya transaksi QRIS (MDR). Cek tarif resmi payment gateway yang dipakai tim (Duitku/Midtrans) sebelum laporan final.",
+  "biaya_pembayaran_tetap_rp": 0,
+  "biaya_pembayaran_tetap_sumber": "PERLU_VERIFIKASI: beberapa gateway mengenakan biaya tetap per transaksi (terutama Virtual Account). Isi jika ada.",
+  "skenario_pesanan_per_bulan": [50, 100, 200]
+}

@@ -1,0 +1,10 @@
+id,nama,harga,nama_tertulis,koreksi_nama,berlaku_untuk
+nasi-putih,Nasi Putih,5000,NASI PUTIH,False,makanan
+sambal-bajak,Sambal Bajak,3500,SAMBAL BAJAK,False,makanan
+sambal-matah,Sambal Matah,3500,SAMBAL MATAH,False,makanan
+kerupuk-udang,Kerupuk Udang,5000,KERUPUK UDANG,False,makanan
+telur-ceplok,Telur Ceplok,7500,TELUR CEPLOK,False,makanan
+saos-mentai,Saos Mentai,3500,SAOS MENTAI,False,makanan
+mozzarella,Mozzarella,3500,MOZARELLA,True,makanan
+telur-asin,Telur Asin,8500,TELUR ASIN,False,makanan
+extra-shot-espresso,Extra Shot Espresso,7500,EXTRA SHOOT ESPRESSO,True,kopi

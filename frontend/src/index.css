@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* Font Bhavuka (SIL OFL 1.1) — dari desain tim, dikecilkan ke subset Latin (woff2) */
+@font-face {
+  font-family: "Bhavuka";
+  src: url("/fonts/bhavuka-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Design token — mengikuti desain tim (repo nanakoe-cafe-prototype) */
+@theme {
+  --color-bg: #FFF9F9;
+  --color-line: #ECE4E1;
+  --color-input: #E2DAD6;
+  --color-pri: #3D6B4F;
+  --color-pri-700: #315640;
+  --color-pri-900: #1E3328;
+  --color-pri-50: #E4ECE2;
+  --color-ink: #222222;
+  --color-muted: #6F6A66;
+  --color-pink: #DB6488;
+  --color-blush: #FDF2F5;
+  --color-blush-100: #F8DDE5;
+  --color-blush-200: #F6D5DE;
+  --color-rose: #B04869;
+  --color-danger: #B44539;
+  --color-beige: #D9CFBB;
+  --color-open: #26733D;
+  --color-open-bg: #D9F2DF;
+  --color-closed: #8A6500;
+  --color-closed-bg: #FFF1C2;
+  --color-sky1: #E8EEF8;
+  --color-sky: #3A5F9E;
+  --color-amber1: #FFF7E6;
+  --color-amber2: #F3DFB2;
+  --color-ochre: #8A6516;
+  --color-sand: #F4EFEA;
+  --color-cream: #F4EFE6;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Bhavuka", "Poppins", ui-sans-serif, sans-serif;
+  --font-display: "Berkshire Swash", "Bhavuka", cursive;
+  --shadow-soft: 0 10px 30px rgba(30, 51, 40, 0.1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg text-ink font-sans antialiased; font-size: 14px; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid #8FB89D; outline-offset: 2px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+/* Komponen dasar (Tailwind v4: @utility agar bisa dipakai ulang) */
+@utility card { @apply bg-white border border-line rounded-2xl; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-xl font-semibold text-sm transition-colors select-none disabled:opacity-60; }
+@utility btn-primary { @apply btn bg-pri text-white hover:bg-pri-900; }
+@utility btn-dark { @apply btn bg-pri-700 text-white hover:bg-pri-900; }
+@utility btn-outline { @apply btn border-[1.5px] border-pri text-pri bg-white hover:bg-pri-50; }
+@utility btn-ghost { @apply btn text-muted hover:bg-sand; }
+@utility btn-danger { @apply btn bg-danger text-white hover:bg-[#8F352C]; }
+@utility btn-danger-outline { @apply btn border border-[#E7B3BD] text-danger bg-white hover:bg-blush; }
+@utility btn-sm { @apply min-h-9 px-3 text-[13px]; }
+@utility btn-disabled { @apply btn bg-[#E4E0D8] text-[#A39E95] cursor-not-allowed; }
+@utility input { @apply w-full min-h-12 rounded-xl border border-input bg-white px-3.5 py-2.5 text-sm outline-none focus:border-pri focus:ring-2 focus:ring-pri/20 placeholder:text-[#A9A49B]; }
+@utility label { @apply text-[12.5px] text-ink; }
+@utility chip { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-pri/40 bg-white px-4 py-1.5 text-[13px] text-pri-900 hover:bg-pri-50; }
+@utility chip-active { @apply bg-pri-700 border-pri-700 text-white hover:border-pri-700; }
+@utility h1 { @apply font-serif text-[30px] md:text-[36px] font-normal text-pri leading-tight; }
+@utility h2 { @apply font-serif text-[26px] font-normal text-pri leading-snug; }
+@utility h3 { @apply text-base font-semibold text-pri-900; }
+@utility price { @apply font-bold text-pri; }
+
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+@keyframes ring { 25% { transform: rotate(14deg); } 75% { transform: rotate(-14deg); } }
+.ring-bell { animation: ring 0.6s ease 3; }
+@keyframes slideup { from { transform: translateY(16px); opacity: 0; } }
+.slideup { animation: slideup 0.25s ease; }
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

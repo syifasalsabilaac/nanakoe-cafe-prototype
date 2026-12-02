@@ -1,0 +1,1101 @@
+{
+  "meta": {
+    "versi": "2026-11-22",
+    "sumber": "Menu PDF NANAKOE + Instagram + wawancara; dibersihkan oleh tim Data Science",
+    "catatan": "Harga dalam rupiah. Field bernilai PERLU_KONFIRMASI belum boleh dijawab chatbot sebagai fakta."
+  },
+  "cafe": {
+    "nama": "NANAKOE Cafe & Pastry",
+    "kota": "Surabaya",
+    "alamat": "Puri Indah Ketintang, SOHO 12, Jl. Ketintang Madya No.144, Surabaya",
+    "instagram": "@nanakoe_surabaya",
+    "sertifikat_halal": "Halal Indonesia ID35410024842030725",
+    "tagline": "Healthy vibes. Tasty life. No MSG.",
+    "jam_buka": "Setiap hari 09.00–20.00 WIB",
+    "fasilitas": [
+      "Dine-in",
+      "Ruang rapat (meeting room) untuk kebutuhan perusahaan",
+      "Tempat kerja fleksibel (work from anywhere)"
+    ],
+    "kanal_pemesanan": {
+      "website": "Pickup di cafe atau delivery. Pembayaran menu lewat QRIS atau Virtual Account di website.",
+      "delivery": "Kurir dipesankan oleh cafe. Ongkir ditanggung pelanggan, dibayar COD ke kurir, besarannya dikonfirmasi admin via WhatsApp.",
+      "pihak_ketiga": "GoFood (tercantum di menu)"
+    },
+    "pembatalan": "Jika cafe membatalkan pesanan yang sudah dibayar, refund diproses di luar sistem melalui WhatsApp.",
+    "whatsapp": "PERLU_KONFIRMASI"
+  },
+  "kategori": [
+    {
+      "slug": "main-course",
+      "label": "Main Course",
+      "kelompok": "makanan",
+      "urutan": 1
+    },
+    {
+      "slug": "rice-bowl",
+      "label": "Rice Bowl",
+      "kelompok": "makanan",
+      "urutan": 2
+    },
+    {
+      "slug": "snacks",
+      "label": "Snacks",
+      "kelompok": "makanan",
+      "urutan": 3
+    },
+    {
+      "slug": "signature",
+      "label": "Signature",
+      "kelompok": "minuman",
+      "urutan": 4
+    },
+    {
+      "slug": "classic-coffee",
+      "label": "Classic Coffee",
+      "kelompok": "minuman",
+      "urutan": 5
+    },
+    {
+      "slug": "alpha-coffee",
+      "label": "Alpha Coffee",
+      "kelompok": "minuman",
+      "urutan": 6
+    },
+    {
+      "slug": "tea-based",
+      "label": "Tea Based",
+      "kelompok": "minuman",
+      "urutan": 7
+    },
+    {
+      "slug": "mocktail",
+      "label": "Mocktail",
+      "kelompok": "minuman",
+      "urutan": 8
+    },
+    {
+      "slug": "misc",
+      "label": "Misc",
+      "kelompok": "minuman",
+      "urutan": 9
+    },
+    {
+      "slug": "add-on",
+      "label": "Add On",
+      "kelompok": "tambahan",
+      "urutan": 10
+    }
+  ],
+  "menu": [
+    {
+      "id": "rawon-rice-soup",
+      "nama": "Rawon Rice Soup",
+      "kategori": "Main Course",
+      "kelompok": "makanan",
+      "harga": 37500,
+      "harga_teks": "Rp 37.500",
+      "deskripsi": "Kuah hitam kaya rempah autentik khas Surabaya",
+      "varian": [],
+      "penyajian": null,
+      "tag": [
+        "daging_sapi",
+        "berkuah",
+        "khas_nusantara",
+        "makanan_berat"
+      ],
+      "rentang_harga": "premium",
+      "tersedia": true
+    },
+    {
+      "id": "chicken-rice-sambal-matah",
+      "nama": "Chicken Rice Sambal Matah",
+      "kategori": "Main Course",
+      "kelompok": "makanan",
+      "harga": 37500,
+      "harga_teks": "Rp 37.500",
+      "deskripsi": "Ayam kampung suwir berbumbu khas Bali \"Ayam Pelalah\" dan sambal matah",
+      "varian": [],
+      "penyajian": null,
+      "tag": [
+        "pedas",
+        "ayam",
+        "khas_nusantara",
+        "makanan_berat"
+      ],
+      "rentang_harga": "premium",
+      "tersedia": true
+    },
+    {
+      "id": "nasi-ayam-woku",
+      "nama": "Nasi Ayam Woku",
+      "kategori": "Main Course",
+      "kelompok": "makanan",
+      "harga": 37500,
+      "harga_teks": "Rp 37.500",
+      "deskripsi": "Ayam kampung dengan cita rasa wangi rempah dan pedas khas Manado",
+      "varian": [],
+      "penyajian": null,
+      "tag": [
+        "pedas",
+        "ayam",
+        "khas_nusantara",
+        "makanan_berat"
+      ],
+      "rentang_harga": "premium",
+      "tersedia": true
+    },
+    {
+      "id": "nasi-rendang-khas-pariaman",
+      "nama": "Nasi Rendang Khas Pariaman",
+      "kategori": "Main Course",
+      "kelompok": "makanan",
+      "harga": 44500,
+      "harga_teks": "Rp 44.500",
+      "deskripsi": "Rendang kaya rempah autentik khas Pariaman",
+      "varian": [],
+      "penyajian": null,
+      "tag": [
+        "daging_sapi",
+        "khas_nusantara",
+        "makanan_berat"
+      ],
+      "rentang_harga": "premium",
+      "tersedia": true
+    },
+    {
+      "id": "chicken-ricebowl",
+      "nama": "Chicken Ricebowl",
+      "kategori": "Rice Bowl",
+      "kelompok": "makanan",
+      "harga": 25000,
+      "harga_teks": "Rp 25.000",
+      "deskripsi": "Ayam goreng tekstur crunchy dengan saos pilihan",
+      "varian": [
+        "Teriyaki",
+        "Barbeque",
+        "Black Pepper"
+      ],
+      "penyajian": null,
+      "tag": [
+        "ayam",
+        "makanan_berat"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "bulgogi-ricebowl",
+      "nama": "Bulgogi Ricebowl",
+      "kategori": "Rice Bowl",
+      "kelompok": "makanan",
+      "harga": 29500,
+      "harga_teks": "Rp 29.500",
+      "deskripsi": "Daging rendah lemak, taste gurih, manis",
+      "varian": [],
+      "penyajian": null,
+      "tag": [
+        "daging_sapi",
+        "makanan_berat"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "crispy-beef-ricebowl",
+      "nama": "Crispy Beef Ricebowl",
+      "kategori": "Rice Bowl",
+      "kelompok": "makanan",
+      "harga": 29500,
+      "harga_teks": "Rp 29.500",
+      "deskripsi": "Daging yang renyah dan crispy",
+      "varian": [],
+      "penyajian": null,
+      "tag": [
+        "daging_sapi",
+        "makanan_berat"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "cireng",
+      "nama": "Cireng",
+      "kategori": "Snacks",
+      "kelompok": "makanan",
+      "harga": 22500,
+      "harga_teks": "Rp 22.500",
+      "deskripsi": "Cireng dengan cocolan sambal rujak",
+      "varian": [],
+      "penyajian": null,
+      "tag": [
+        "pedas",
+        "khas_nusantara"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "siomay-ayam-udang",
+      "nama": "Siomay Ayam Udang",
+      "kategori": "Snacks",
+      "kelompok": "makanan",
+      "harga": 22500,
+      "harga_teks": "Rp 22.500",
+      "deskripsi": "Daging ayam udang dengan topping wortel",
+      "varian": [],
+      "penyajian": null,
+      "tag": [
+        "ayam",
+        "seafood",
+        "khas_nusantara"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "waffle-fries",
+      "nama": "Waffle Fries",
+      "kategori": "Snacks",
+      "kelompok": "makanan",
+      "harga": 24500,
+      "harga_teks": "Rp 24.500",
+      "deskripsi": "Kentang pola waffle memiliki cita rasa gurih",
+      "varian": [],
+      "penyajian": null,
+      "tag": [],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "truffle-fries",
+      "nama": "Truffle Fries",
+      "kategori": "Snacks",
+      "kelompok": "makanan",
+      "harga": 27500,
+      "harga_teks": "Rp 27.500",
+      "deskripsi": "Kentang dengan aroma truffle, topping premium cheese",
+      "varian": [],
+      "penyajian": null,
+      "tag": [],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "traditional-platter",
+      "nama": "Traditional Platter",
+      "kategori": "Snacks",
+      "kelompok": "makanan",
+      "harga": 27500,
+      "harga_teks": "Rp 27.500",
+      "deskripsi": "Pisang, ubi-ubian, kacang",
+      "varian": [],
+      "penyajian": null,
+      "tag": [
+        "khas_nusantara",
+        "cocok_sharing"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "original-crispy-chicken",
+      "nama": "Original Crispy Chicken",
+      "kategori": "Snacks",
+      "kelompok": "makanan",
+      "harga": 31500,
+      "harga_teks": "Rp 31.500",
+      "deskripsi": "Ayam dengan tekstur crispy",
+      "varian": [],
+      "penyajian": null,
+      "tag": [
+        "ayam"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "spicy-crispy-chicken-cheese",
+      "nama": "Spicy Crispy Chicken Cheese",
+      "kategori": "Snacks",
+      "kelompok": "makanan",
+      "harga": 35500,
+      "harga_teks": "Rp 35.500",
+      "deskripsi": "Ayam berbumbu Gochujang topping keju mozzarella",
+      "varian": [],
+      "penyajian": null,
+      "tag": [
+        "pedas",
+        "ayam"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "mix-platter",
+      "nama": "Mix Platter",
+      "kategori": "Snacks",
+      "kelompok": "makanan",
+      "harga": 38500,
+      "harga_teks": "Rp 38.500",
+      "deskripsi": "Ayam, sosis, cireng, kentang",
+      "varian": [],
+      "penyajian": null,
+      "tag": [
+        "ayam",
+        "khas_nusantara",
+        "cocok_sharing"
+      ],
+      "rentang_harga": "premium",
+      "tersedia": true
+    },
+    {
+      "id": "nanakoe",
+      "nama": "Nanakoe",
+      "kategori": "Signature",
+      "kelompok": "minuman",
+      "harga": 27500,
+      "harga_teks": "Rp 27.500",
+      "deskripsi": "Coconut klepon milk",
+      "varian": [],
+      "penyajian": [
+        "dingin",
+        "panas"
+      ],
+      "tag": [
+        "khas_nusantara",
+        "manis_creamy",
+        "non_kopi"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "romano-coffee",
+      "nama": "Romano Coffee",
+      "kategori": "Signature",
+      "kelompok": "minuman",
+      "harga": 27500,
+      "harga_teks": "Rp 27.500",
+      "deskripsi": null,
+      "varian": [
+        "Sunkist",
+        "Peach",
+        "Strawberry",
+        "Mango",
+        "Lychee"
+      ],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "kopi",
+        "segar_buah"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "americano",
+      "nama": "Americano",
+      "kategori": "Classic Coffee",
+      "kelompok": "minuman",
+      "harga": 21500,
+      "harga_teks": "Rp 21.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin",
+        "panas"
+      ],
+      "tag": [
+        "kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "kopi-tubruk",
+      "nama": "Kopi Tubruk",
+      "kategori": "Classic Coffee",
+      "kelompok": "minuman",
+      "harga": 21500,
+      "harga_teks": "Rp 21.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "panas"
+      ],
+      "tag": [
+        "khas_nusantara",
+        "kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "doppio-espresso",
+      "nama": "Doppio Espresso",
+      "kategori": "Classic Coffee",
+      "kelompok": "minuman",
+      "harga": 22500,
+      "harga_teks": "Rp 22.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "panas"
+      ],
+      "tag": [
+        "kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "kopi-klasik",
+      "nama": "Kopi Klasik",
+      "kategori": "Classic Coffee",
+      "kelompok": "minuman",
+      "harga": 23500,
+      "harga_teks": "Rp 23.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "panas"
+      ],
+      "tag": [
+        "khas_nusantara",
+        "kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "vietnam-drip",
+      "nama": "Vietnam Drip",
+      "kategori": "Classic Coffee",
+      "kelompok": "minuman",
+      "harga": 26500,
+      "harga_teks": "Rp 26.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "panas"
+      ],
+      "tag": [
+        "kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "cappuccino",
+      "nama": "Cappuccino",
+      "kategori": "Classic Coffee",
+      "kelompok": "minuman",
+      "harga": 27500,
+      "harga_teks": "Rp 27.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin",
+        "panas"
+      ],
+      "tag": [
+        "kopi"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "coffee-latte",
+      "nama": "Coffee Latte",
+      "kategori": "Classic Coffee",
+      "kelompok": "minuman",
+      "harga": 27500,
+      "harga_teks": "Rp 27.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin",
+        "panas"
+      ],
+      "tag": [
+        "kopi"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "v60-coffee",
+      "nama": "V60 Coffee",
+      "kategori": "Classic Coffee",
+      "kelompok": "minuman",
+      "harga": 27500,
+      "harga_teks": "Rp 27.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "panas"
+      ],
+      "tag": [
+        "kopi"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "japanese-coffee",
+      "nama": "Japanese Coffee",
+      "kategori": "Classic Coffee",
+      "kelompok": "minuman",
+      "harga": 27500,
+      "harga_teks": "Rp 27.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "kopi"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "aren-coffee",
+      "nama": "Aren Coffee",
+      "kategori": "Alpha Coffee",
+      "kelompok": "minuman",
+      "harga": 27500,
+      "harga_teks": "Rp 27.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "kopi",
+        "manis_creamy"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "biscoff-coffee",
+      "nama": "Biscoff Coffee",
+      "kategori": "Alpha Coffee",
+      "kelompok": "minuman",
+      "harga": 27500,
+      "harga_teks": "Rp 27.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "kopi",
+        "manis_creamy"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "choco-coffee",
+      "nama": "Choco Coffee",
+      "kategori": "Alpha Coffee",
+      "kelompok": "minuman",
+      "harga": 27500,
+      "harga_teks": "Rp 27.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "kopi",
+        "manis_creamy"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "rum-coffee",
+      "nama": "Rum Coffee",
+      "kategori": "Alpha Coffee",
+      "kelompok": "minuman",
+      "harga": 27500,
+      "harga_teks": "Rp 27.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "kopi",
+        "manis_creamy"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "fresh-avocado-coffee",
+      "nama": "Fresh Avocado Coffee",
+      "kategori": "Alpha Coffee",
+      "kelompok": "minuman",
+      "harga": 33500,
+      "harga_teks": "Rp 33.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "kopi",
+        "segar_buah"
+      ],
+      "rentang_harga": "premium",
+      "tersedia": true
+    },
+    {
+      "id": "artisan-tea",
+      "nama": "Artisan Tea",
+      "kategori": "Tea Based",
+      "kelompok": "minuman",
+      "harga": 21500,
+      "harga_teks": "Rp 21.500",
+      "deskripsi": null,
+      "varian": [
+        "English Breakfast",
+        "Mango",
+        "Chamomile",
+        "Earl Grey",
+        "Green Tea"
+      ],
+      "penyajian": [
+        "dingin",
+        "panas"
+      ],
+      "tag": [
+        "teh",
+        "non_kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "tea-pot-sharing",
+      "nama": "Tea Pot (Sharing)",
+      "kategori": "Tea Based",
+      "kelompok": "minuman",
+      "harga": 24500,
+      "harga_teks": "Rp 24.500",
+      "deskripsi": null,
+      "varian": [
+        "English Breakfast",
+        "Mango",
+        "Chamomile",
+        "Earl Grey",
+        "Green Tea"
+      ],
+      "penyajian": [
+        "panas"
+      ],
+      "tag": [
+        "teh",
+        "cocok_sharing",
+        "non_kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "thai-tea",
+      "nama": "Thai Tea",
+      "kategori": "Tea Based",
+      "kelompok": "minuman",
+      "harga": 24500,
+      "harga_teks": "Rp 24.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin",
+        "panas"
+      ],
+      "tag": [
+        "teh",
+        "non_kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "majestic-tea",
+      "nama": "Majestic Tea",
+      "kategori": "Tea Based",
+      "kelompok": "minuman",
+      "harga": 25000,
+      "harga_teks": "Rp 25.000",
+      "deskripsi": null,
+      "varian": [
+        "Lychee",
+        "Strawberry",
+        "Mango",
+        "Lemon",
+        "Peach",
+        "Mix Berry"
+      ],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "teh",
+        "segar_buah",
+        "non_kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "mojito-sparkling",
+      "nama": "Mojito Sparkling",
+      "kategori": "Mocktail",
+      "kelompok": "minuman",
+      "harga": 26500,
+      "harga_teks": "Rp 26.500",
+      "deskripsi": null,
+      "varian": [
+        "Lychee",
+        "Strawberry",
+        "Mango",
+        "Peach",
+        "Lemon",
+        "Magic Blue",
+        "Mix Berry"
+      ],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "segar_buah",
+        "non_kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "ramoe",
+      "nama": "Ramoe",
+      "kategori": "Mocktail",
+      "kelompok": "minuman",
+      "harga": 26500,
+      "harga_teks": "Rp 26.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "segar_buah",
+        "non_kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "fresh-cucumber",
+      "nama": "Fresh Cucumber",
+      "kategori": "Mocktail",
+      "kelompok": "minuman",
+      "harga": 26500,
+      "harga_teks": "Rp 26.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "segar_buah",
+        "non_kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "sweet-strawberry",
+      "nama": "Sweet Strawberry",
+      "kategori": "Mocktail",
+      "kelompok": "minuman",
+      "harga": 27500,
+      "harga_teks": "Rp 27.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "segar_buah",
+        "non_kopi"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "mix-berry",
+      "nama": "Mix Berry",
+      "kategori": "Mocktail",
+      "kelompok": "minuman",
+      "harga": 28500,
+      "harga_teks": "Rp 28.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "segar_buah",
+        "non_kopi"
+      ],
+      "rentang_harga": "premium",
+      "tersedia": true
+    },
+    {
+      "id": "mineral-water",
+      "nama": "Mineral Water",
+      "kategori": "Misc",
+      "kelompok": "minuman",
+      "harga": 7000,
+      "harga_teks": "Rp 7.000",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": null,
+      "tag": [
+        "non_kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "lemonade",
+      "nama": "Lemonade",
+      "kategori": "Misc",
+      "kelompok": "minuman",
+      "harga": 19500,
+      "harga_teks": "Rp 19.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "segar_buah",
+        "non_kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "red-velvet",
+      "nama": "Red Velvet",
+      "kategori": "Misc",
+      "kelompok": "minuman",
+      "harga": 25000,
+      "harga_teks": "Rp 25.000",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin",
+        "panas"
+      ],
+      "tag": [
+        "manis_creamy",
+        "non_kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "okinawa-brown-sugar",
+      "nama": "Okinawa Brown Sugar",
+      "kategori": "Misc",
+      "kelompok": "minuman",
+      "harga": 26500,
+      "harga_teks": "Rp 26.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "manis_creamy",
+        "non_kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "madu-lemon",
+      "nama": "Madu Lemon",
+      "kategori": "Misc",
+      "kelompok": "minuman",
+      "harga": 26500,
+      "harga_teks": "Rp 26.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin",
+        "panas"
+      ],
+      "tag": [
+        "segar_buah",
+        "non_kopi"
+      ],
+      "rentang_harga": "hemat",
+      "tersedia": true
+    },
+    {
+      "id": "mur-regal",
+      "nama": "Mur Regal",
+      "kategori": "Misc",
+      "kelompok": "minuman",
+      "harga": 27500,
+      "harga_teks": "Rp 27.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "manis_creamy",
+        "non_kopi"
+      ],
+      "rentang_harga": "sedang",
+      "tersedia": true
+    },
+    {
+      "id": "premium-matcha",
+      "nama": "Premium Matcha",
+      "kategori": "Misc",
+      "kelompok": "minuman",
+      "harga": 29500,
+      "harga_teks": "Rp 29.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin",
+        "panas"
+      ],
+      "tag": [
+        "manis_creamy",
+        "non_kopi"
+      ],
+      "rentang_harga": "premium",
+      "tersedia": true
+    },
+    {
+      "id": "premium-chocolate",
+      "nama": "Premium Chocolate",
+      "kategori": "Misc",
+      "kelompok": "minuman",
+      "harga": 29500,
+      "harga_teks": "Rp 29.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin",
+        "panas"
+      ],
+      "tag": [
+        "manis_creamy",
+        "non_kopi"
+      ],
+      "rentang_harga": "premium",
+      "tersedia": true
+    },
+    {
+      "id": "fresh-avocado-chocolate",
+      "nama": "Fresh Avocado Chocolate",
+      "kategori": "Misc",
+      "kelompok": "minuman",
+      "harga": 31500,
+      "harga_teks": "Rp 31.500",
+      "deskripsi": null,
+      "varian": [],
+      "penyajian": [
+        "dingin"
+      ],
+      "tag": [
+        "segar_buah",
+        "manis_creamy",
+        "non_kopi"
+      ],
+      "rentang_harga": "premium",
+      "tersedia": true
+    }
+  ],
+  "add_on": [
+    {
+      "id": "nasi-putih",
+      "nama": "Nasi Putih",
+      "harga": 5000,
+      "harga_teks": "Rp 5.000",
+      "berlaku_untuk": "makanan"
+    },
+    {
+      "id": "sambal-bajak",
+      "nama": "Sambal Bajak",
+      "harga": 3500,
+      "harga_teks": "Rp 3.500",
+      "berlaku_untuk": "makanan"
+    },
+    {
+      "id": "sambal-matah",
+      "nama": "Sambal Matah",
+      "harga": 3500,
+      "harga_teks": "Rp 3.500",
+      "berlaku_untuk": "makanan"
+    },
+    {
+      "id": "kerupuk-udang",
+      "nama": "Kerupuk Udang",
+      "harga": 5000,
+      "harga_teks": "Rp 5.000",
+      "berlaku_untuk": "makanan"
+    },
+    {
+      "id": "telur-ceplok",
+      "nama": "Telur Ceplok",
+      "harga": 7500,
+      "harga_teks": "Rp 7.500",
+      "berlaku_untuk": "makanan"
+    },
+    {
+      "id": "saos-mentai",
+      "nama": "Saos Mentai",
+      "harga": 3500,
+      "harga_teks": "Rp 3.500",
+      "berlaku_untuk": "makanan"
+    },
+    {
+      "id": "mozzarella",
+      "nama": "Mozzarella",
+      "harga": 3500,
+      "harga_teks": "Rp 3.500",
+      "berlaku_untuk": "makanan"
+    },
+    {
+      "id": "telur-asin",
+      "nama": "Telur Asin",
+      "harga": 8500,
+      "harga_teks": "Rp 8.500",
+      "berlaku_untuk": "makanan"
+    },
+    {
+      "id": "extra-shot-espresso",
+      "nama": "Extra Shot Espresso",
+      "harga": 7500,
+      "harga_teks": "Rp 7.500",
+      "berlaku_untuk": "kopi"
+    }
+  ]
+}

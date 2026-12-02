@@ -1,0 +1,492 @@
+[
+  {
+    "slug": "rawon-rice-soup",
+    "name": "Rawon Rice Soup",
+    "description": "Kuah hitam kaya rempah autentik khas Surabaya",
+    "price": 37500,
+    "category": "main-course",
+    "category_label": "Main Course",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "chicken-rice-sambal-matah",
+    "name": "Chicken Rice Sambal Matah",
+    "description": "Ayam kampung suwir berbumbu khas Bali \"Ayam Pelalah\" dan sambal matah",
+    "price": 37500,
+    "category": "main-course",
+    "category_label": "Main Course",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "nasi-ayam-woku",
+    "name": "Nasi Ayam Woku",
+    "description": "Ayam kampung dengan cita rasa wangi rempah dan pedas khas Manado",
+    "price": 37500,
+    "category": "main-course",
+    "category_label": "Main Course",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "nasi-rendang-khas-pariaman",
+    "name": "Nasi Rendang Khas Pariaman",
+    "description": "Rendang kaya rempah autentik khas Pariaman",
+    "price": 44500,
+    "category": "main-course",
+    "category_label": "Main Course",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "chicken-ricebowl",
+    "name": "Chicken Ricebowl",
+    "description": "Ayam goreng tekstur crunchy dengan saos pilihan. Pilihan: Teriyaki, Barbeque, Black Pepper.",
+    "price": 25000,
+    "category": "rice-bowl",
+    "category_label": "Rice Bowl",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "bulgogi-ricebowl",
+    "name": "Bulgogi Ricebowl",
+    "description": "Daging rendah lemak, taste gurih, manis",
+    "price": 29500,
+    "category": "rice-bowl",
+    "category_label": "Rice Bowl",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "crispy-beef-ricebowl",
+    "name": "Crispy Beef Ricebowl",
+    "description": "Daging yang renyah dan crispy",
+    "price": 29500,
+    "category": "rice-bowl",
+    "category_label": "Rice Bowl",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "cireng",
+    "name": "Cireng",
+    "description": "Cireng dengan cocolan sambal rujak",
+    "price": 22500,
+    "category": "snacks",
+    "category_label": "Snacks",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "siomay-ayam-udang",
+    "name": "Siomay Ayam Udang",
+    "description": "Daging ayam udang dengan topping wortel",
+    "price": 22500,
+    "category": "snacks",
+    "category_label": "Snacks",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "waffle-fries",
+    "name": "Waffle Fries",
+    "description": "Kentang pola waffle memiliki cita rasa gurih",
+    "price": 24500,
+    "category": "snacks",
+    "category_label": "Snacks",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "truffle-fries",
+    "name": "Truffle Fries",
+    "description": "Kentang dengan aroma truffle, topping premium cheese",
+    "price": 27500,
+    "category": "snacks",
+    "category_label": "Snacks",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "traditional-platter",
+    "name": "Traditional Platter",
+    "description": "Pisang, ubi-ubian, kacang",
+    "price": 27500,
+    "category": "snacks",
+    "category_label": "Snacks",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "original-crispy-chicken",
+    "name": "Original Crispy Chicken",
+    "description": "Ayam dengan tekstur crispy",
+    "price": 31500,
+    "category": "snacks",
+    "category_label": "Snacks",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "spicy-crispy-chicken-cheese",
+    "name": "Spicy Crispy Chicken Cheese",
+    "description": "Ayam berbumbu Gochujang topping keju mozzarella",
+    "price": 35500,
+    "category": "snacks",
+    "category_label": "Snacks",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "mix-platter",
+    "name": "Mix Platter",
+    "description": "Ayam, sosis, cireng, kentang",
+    "price": 38500,
+    "category": "snacks",
+    "category_label": "Snacks",
+    "group": "makanan",
+    "is_available": true
+  },
+  {
+    "slug": "nanakoe",
+    "name": "Nanakoe",
+    "description": "Coconut klepon milk Tersedia dingin & panas.",
+    "price": 27500,
+    "category": "signature",
+    "category_label": "Signature",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "romano-coffee",
+    "name": "Romano Coffee",
+    "description": "Pilihan: Sunkist, Peach, Strawberry, Mango, Lychee. Tersedia dingin.",
+    "price": 27500,
+    "category": "signature",
+    "category_label": "Signature",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "americano",
+    "name": "Americano",
+    "description": "Tersedia dingin & panas.",
+    "price": 21500,
+    "category": "classic-coffee",
+    "category_label": "Classic Coffee",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "kopi-tubruk",
+    "name": "Kopi Tubruk",
+    "description": "Tersedia panas.",
+    "price": 21500,
+    "category": "classic-coffee",
+    "category_label": "Classic Coffee",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "doppio-espresso",
+    "name": "Doppio Espresso",
+    "description": "Tersedia panas.",
+    "price": 22500,
+    "category": "classic-coffee",
+    "category_label": "Classic Coffee",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "kopi-klasik",
+    "name": "Kopi Klasik",
+    "description": "Tersedia panas.",
+    "price": 23500,
+    "category": "classic-coffee",
+    "category_label": "Classic Coffee",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "vietnam-drip",
+    "name": "Vietnam Drip",
+    "description": "Tersedia panas.",
+    "price": 26500,
+    "category": "classic-coffee",
+    "category_label": "Classic Coffee",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "cappuccino",
+    "name": "Cappuccino",
+    "description": "Tersedia dingin & panas.",
+    "price": 27500,
+    "category": "classic-coffee",
+    "category_label": "Classic Coffee",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "coffee-latte",
+    "name": "Coffee Latte",
+    "description": "Tersedia dingin & panas.",
+    "price": 27500,
+    "category": "classic-coffee",
+    "category_label": "Classic Coffee",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "v60-coffee",
+    "name": "V60 Coffee",
+    "description": "Tersedia panas.",
+    "price": 27500,
+    "category": "classic-coffee",
+    "category_label": "Classic Coffee",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "japanese-coffee",
+    "name": "Japanese Coffee",
+    "description": "Tersedia dingin.",
+    "price": 27500,
+    "category": "classic-coffee",
+    "category_label": "Classic Coffee",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "aren-coffee",
+    "name": "Aren Coffee",
+    "description": "Tersedia dingin.",
+    "price": 27500,
+    "category": "alpha-coffee",
+    "category_label": "Alpha Coffee",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "biscoff-coffee",
+    "name": "Biscoff Coffee",
+    "description": "Tersedia dingin.",
+    "price": 27500,
+    "category": "alpha-coffee",
+    "category_label": "Alpha Coffee",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "choco-coffee",
+    "name": "Choco Coffee",
+    "description": "Tersedia dingin.",
+    "price": 27500,
+    "category": "alpha-coffee",
+    "category_label": "Alpha Coffee",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "rum-coffee",
+    "name": "Rum Coffee",
+    "description": "Tersedia dingin.",
+    "price": 27500,
+    "category": "alpha-coffee",
+    "category_label": "Alpha Coffee",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "fresh-avocado-coffee",
+    "name": "Fresh Avocado Coffee",
+    "description": "Tersedia dingin.",
+    "price": 33500,
+    "category": "alpha-coffee",
+    "category_label": "Alpha Coffee",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "artisan-tea",
+    "name": "Artisan Tea",
+    "description": "Pilihan: English Breakfast, Mango, Chamomile, Earl Grey, Green Tea. Tersedia dingin & panas.",
+    "price": 21500,
+    "category": "tea-based",
+    "category_label": "Tea Based",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "tea-pot-sharing",
+    "name": "Tea Pot (Sharing)",
+    "description": "Pilihan: English Breakfast, Mango, Chamomile, Earl Grey, Green Tea. Tersedia panas.",
+    "price": 24500,
+    "category": "tea-based",
+    "category_label": "Tea Based",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "thai-tea",
+    "name": "Thai Tea",
+    "description": "Tersedia dingin & panas.",
+    "price": 24500,
+    "category": "tea-based",
+    "category_label": "Tea Based",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "majestic-tea",
+    "name": "Majestic Tea",
+    "description": "Pilihan: Lychee, Strawberry, Mango, Lemon, Peach, Mix Berry. Tersedia dingin.",
+    "price": 25000,
+    "category": "tea-based",
+    "category_label": "Tea Based",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "mojito-sparkling",
+    "name": "Mojito Sparkling",
+    "description": "Pilihan: Lychee, Strawberry, Mango, Peach, Lemon, Magic Blue, Mix Berry. Tersedia dingin.",
+    "price": 26500,
+    "category": "mocktail",
+    "category_label": "Mocktail",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "ramoe",
+    "name": "Ramoe",
+    "description": "Tersedia dingin.",
+    "price": 26500,
+    "category": "mocktail",
+    "category_label": "Mocktail",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "fresh-cucumber",
+    "name": "Fresh Cucumber",
+    "description": "Tersedia dingin.",
+    "price": 26500,
+    "category": "mocktail",
+    "category_label": "Mocktail",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "sweet-strawberry",
+    "name": "Sweet Strawberry",
+    "description": "Tersedia dingin.",
+    "price": 27500,
+    "category": "mocktail",
+    "category_label": "Mocktail",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "mix-berry",
+    "name": "Mix Berry",
+    "description": "Tersedia dingin.",
+    "price": 28500,
+    "category": "mocktail",
+    "category_label": "Mocktail",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "mineral-water",
+    "name": "Mineral Water",
+    "description": "",
+    "price": 7000,
+    "category": "misc",
+    "category_label": "Misc",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "lemonade",
+    "name": "Lemonade",
+    "description": "Tersedia dingin.",
+    "price": 19500,
+    "category": "misc",
+    "category_label": "Misc",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "red-velvet",
+    "name": "Red Velvet",
+    "description": "Tersedia dingin & panas.",
+    "price": 25000,
+    "category": "misc",
+    "category_label": "Misc",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "okinawa-brown-sugar",
+    "name": "Okinawa Brown Sugar",
+    "description": "Tersedia dingin.",
+    "price": 26500,
+    "category": "misc",
+    "category_label": "Misc",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "madu-lemon",
+    "name": "Madu Lemon",
+    "description": "Tersedia dingin & panas.",
+    "price": 26500,
+    "category": "misc",
+    "category_label": "Misc",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "mur-regal",
+    "name": "Mur Regal",
+    "description": "Tersedia dingin.",
+    "price": 27500,
+    "category": "misc",
+    "category_label": "Misc",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "premium-matcha",
+    "name": "Premium Matcha",
+    "description": "Tersedia dingin & panas.",
+    "price": 29500,
+    "category": "misc",
+    "category_label": "Misc",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "premium-chocolate",
+    "name": "Premium Chocolate",
+    "description": "Tersedia dingin & panas.",
+    "price": 29500,
+    "category": "misc",
+    "category_label": "Misc",
+    "group": "minuman",
+    "is_available": true
+  },
+  {
+    "slug": "fresh-avocado-chocolate",
+    "name": "Fresh Avocado Chocolate",
+    "description": "Tersedia dingin.",
+    "price": 31500,
+    "category": "misc",
+    "category_label": "Misc",
+    "group": "minuman",
+    "is_available": true
+  }
+]
