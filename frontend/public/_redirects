@@ -1,0 +1,3 @@
+# Netlify: teruskan /api ke backend (ganti URL sesuai backend kalian), lalu SPA fallback.
+/api/*  https://GANTI-URL-BACKEND.onrender.com/api/:splat  200
+/*      /index.html   200

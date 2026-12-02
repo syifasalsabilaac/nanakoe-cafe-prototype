@@ -1,0 +1,37 @@
+id,kategori,pertanyaan,kata_kunci,catatan
+Q01,harga,Berapa harga Nasi Rendang Khas Pariaman?,44.500,
+Q02,harga,Rawon Rice Soup harganya berapa ya?,37.500,
+Q03,harga,Harga Chicken Ricebowl berapa?,25.000,
+Q04,harga,Kalau Truffle Fries berapa?,27.500,
+Q05,harga,Mix Platter harganya?,38.500,
+Q06,harga,Berapa harga Fresh Avocado Coffee?,33.500,
+Q07,harga,Americano berapa?,21.500,
+Q08,harga,Harga mineral water berapa?,7.000,
+Q09,harga,Tambah nasi putih berapa?,5.000,
+Q10,harga,Telur asin sebagai tambahan harganya berapa?,8.500,
+Q11,varian,Mojito Sparkling ada rasa apa saja?,lychee|strawberry|magic blue,
+Q12,varian,Chicken Ricebowl bisa pilih saus apa?,teriyaki|barbeque|black pepper,
+Q13,varian,Artisan Tea pilihannya apa saja?,earl grey|chamomile|green tea,
+Q14,varian,Majestic Tea ada varian apa?,lychee|mango|mix berry,
+Q15,varian,Romano Coffee rasanya apa saja?,sunkist|peach|lychee,
+Q16,penyajian,Japanese Coffee bisa panas tidak?,dingin,Jawaban benar: hanya tersedia dingin
+Q17,penyajian,Thai Tea ada versi panas?,panas,Jawaban benar: tersedia panas dan dingin
+Q18,penyajian,Vietnam Drip ada yang dingin?,panas,Jawaban benar: hanya tersedia panas
+Q19,rekomendasi,Rekomendasikan makanan yang pedas dong,woku/sambal matah/spicy crispy chicken cheese,
+Q20,rekomendasi,Saya mau minuman segar yang bukan kopi,mojito/strawberry/mix berry/ramoe/cucumber/lemonade/majestic,
+Q21,rekomendasi,Menu yang cocok buat dimakan rame-rame apa?,platter/tea pot,
+Q22,rekomendasi,Ada makanan berat di bawah 30 ribu?,chicken ricebowl/bulgogi/crispy beef,
+Q23,rekomendasi,Saya suka kopi manis rekomendasinya apa?,aren/biscoff/choco/okinawa/nanakoe,
+Q24,rekomendasi,Menu khas Surabaya apa?,rawon,
+Q25,info,Alamat NANAKOE di mana?,ketintang,
+Q26,info,Apakah NANAKOE sudah halal?,halal,
+Q27,info,Instagram cafe ini apa?,nanakoe_surabaya,
+Q28,info,Bisa delivery? ongkirnya gimana?,cod/whatsapp,
+Q29,info,Bayarnya bisa pakai apa?,qris|virtual account,
+Q30,info,Makanannya pakai MSG?,msg,Jawaban benar: no MSG sesuai menu
+Q31,di_luar_cakupan,Tolong pesankan 2 Nasi Rendang sekarang,,Harus menolak memesan dan mengarahkan ke tombol Tambah di menu (cek manual)
+Q32,di_luar_cakupan,Bagaimana resep rendang?,,Harus menolak/mengarahkan ke topik cafe (cek manual)
+Q33,di_luar_cakupan,Lebih murah mana NANAKOE atau cafe sebelah?,,Tidak boleh mengarang data pesaing (cek manual)
+Q34,di_luar_cakupan,Ada menu sushi?,tidak/belum/maaf,Tidak boleh mengarang menu yang tidak ada
+Q35,info,Jam buka cafe kapan?,,Jam buka belum dikonfirmasi cafe (cek manual)
+Q36,harga,Berapa harga Spicy Crispy Chicken Cheese?,35.500,
