@@ -28,22 +28,78 @@ export function AdminSettings() {
     try { await api.put('/admin/settings', f); toast('Pengaturan tersimpan.'); load(); loadCatalog(); }
     catch (ex) { setErrors({ ...ex.details, _: ex.message }); } finally { setBusy(false); }
   }
-  const IMG = { logo: { title: 'Logo cafe', aspect: 1, output: [400, 400], round: true, shrink: true }, hero: { title: 'Foto utama beranda', aspect: 5 / 4, output: [900, 720], round: false, shrink: true } };
+
+  const IMG = {
+    logo: { title: 'Logo cafe', aspect: 1, output: [400, 400], round: true, shrink: true },
+    hero: { title: 'Foto utama beranda', aspect: 5 / 4, output: [900, 720], round: false, shrink: true }
+  };
+
+  const heroImages = s.hero_images || [];
 
   return (
     <div className="flex flex-col gap-5">
       <h1 className="h1">Pengaturan Cafe</h1>
+      
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {Object.entries(IMG).map(([k, cfg]) => (
-          <div key={k} className="card flex items-center gap-4 p-5">
-            <div className={`grid shrink-0 place-items-center overflow-hidden border-2 border-pri bg-bg ${cfg.round ? 'size-24 rounded-full' : 'h-24 w-[120px] rounded-xl'}`}>
-              {s[k] ? <img src={mediaUrl(s[k].url)} alt="" className="size-full object-contain" /> : <span className="font-display text-3xl text-pink/60">N</span>}
-            </div>
-            <div className="flex flex-col gap-2"><strong className="text-sm">{cfg.title}</strong><span className="text-xs text-muted">{s[k] ? 'Klik ubah untuk zoom/geser ulang atau ganti foto.' : 'Belum ada foto.'}</span>
-              <div className="flex gap-2"><button className="btn-outline btn-sm" onClick={() => setSlot(k)}><Camera className="size-4" />{s[k] ? 'Ubah' : 'Unggah'}</button>
-                {s[k] && <button className="btn-ghost btn-sm text-danger" onClick={async () => { if (window.confirm(`Hapus ${cfg.title.toLowerCase()}?`)) { await api.delete(`/admin/settings/image/${k}`); load(); loadCatalog(); } }}><Trash2 className="size-4" /></button>}</div></div>
+        {/* Logo cafe tetap satu gambar */}
+        <div className="card flex items-center gap-4 p-5">
+          <div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-pri bg-bg">
+            {s.logo
+              ? <img src={mediaUrl(s.logo.url)} alt="Logo cafe" className="size-full object-contain" />
+              : <span className="font-display text-3xl text-pink/60">N</span>}
           </div>
-        ))}
+          <div className="flex flex-col gap-2">
+            <strong className="text-sm">Logo cafe</strong>
+            <span className="text-xs text-muted">{s.logo ? 'Logo sudah diunggah.' : 'Belum ada logo.'}</span>
+            <div className="flex gap-2">
+              <button className="btn-outline btn-sm" onClick={() => setSlot('logo')}>
+                <Camera className="size-4" />{s.logo ? 'Ubah' : 'Unggah'}
+              </button>
+              {s.logo && (
+                <button className="btn-ghost btn-sm text-danger" onClick={async () => {
+                  if (window.confirm('Hapus logo cafe?')) {
+                    await api.delete('/admin/settings/image/logo');
+                    load();
+                    loadCatalog();
+                  }
+                }}>
+                  <Trash2 className="size-4" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Foto utama beranda maksimal 3 gambar */}
+        <div className="card flex flex-col gap-3 p-5">
+          <div>
+            <strong className="text-sm">Foto utama beranda</strong>
+            <p className="text-xs text-muted">{heroImages.length}/3 foto terunggah</p>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2">
+            {heroImages.map((photo, index) => (
+              <div key={`${photo.url}-${index}`} className="flex flex-col gap-2">
+                <img src={mediaUrl(photo.url)} alt={`Foto utama ${index + 1}`} className="h-24 w-full rounded-lg border border-line object-contain" />
+                <button className="btn-ghost btn-sm text-danger" onClick={async () => {
+                  if (window.confirm(`Hapus foto utama ${index + 1}?`)) {
+                    await api.delete('/admin/settings/image/hero', { params: { index } });
+                    load();
+                    loadCatalog();
+                  }
+                }}>
+                  <Trash2 className="size-4" /> Hapus
+                </button>
+              </div>
+            ))}
+          </div>
+
+          {heroImages.length < 3 && (
+            <button className="btn-outline btn-sm self-start" onClick={() => setSlot('hero')}>
+              <Camera className="size-4" /> Unggah foto ({heroImages.length}/3)
+            </button>
+          )}
+        </div>
       </section>
       <form onSubmit={save} noValidate className="card flex flex-col gap-4 p-5 md:p-6">
         {errors._ && <Notice tone="error">{errors._}</Notice>}
