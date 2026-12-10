@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, ChevronRight, Lock, MapPin, Minus, Plus, Sparkles, Store } from 'lucide-react';
 import { lineKey, useApp } from '../context/AppContext';
@@ -40,32 +40,90 @@ function quickLine(p, addons) {
 
 function MenuCard({ p, storeOpen, onOpen }) {
   const { catalog, cart, addToCart, setQty, toast } = useApp();
+
   const quick = quickLine(p, catalog.addons);
-  const key = quick ? lineKey(quick) : null;
-  const inCart = key ? cart.find((l) => lineKey(l) === key) : null;
+
+  // Ambil semua baris keranjang yang berasal dari produk ini.
+  const productLines = cart.filter((l) => l.product_id === p.id);
+  const totalQty = productLines.reduce((sum, l) => sum + l.qty, 0);
+  const lastLine = productLines[productLines.length - 1];
+
   const disabled = !storeOpen || !p.is_available;
+
   return (
     <article className={`flex flex-col rounded-xl bg-white p-3 shadow-[0_1px_2px_rgba(30,51,40,0.06)] md:p-[15px] ${!p.is_available ? 'opacity-70' : ''}`}>
       <button onClick={onOpen} className="relative overflow-hidden rounded-[10px] text-left" aria-label={`Lihat ${p.name}`}>
-        <ProductImage src={mediaUrl(p.image_url)} name={p.name} kelompok={p.kelompok} className={`h-[130px] w-full md:h-[180px] ${!p.is_available ? 'grayscale' : ''}`} />
-        {!p.is_available ? <span className="absolute left-2 top-2 rounded-full bg-[#8F8A82] px-2.5 py-0.5 text-[11px] text-white">Habis</span>
-          : p.badge ? <span className="absolute left-2 top-2 rounded-full bg-pri-700 px-2.5 py-0.5 text-[11px] text-white">{p.badge}</span> : null}
+        <ProductImage
+          src={mediaUrl(p.image_url)}
+          name={p.name}
+          kelompok={p.kelompok}
+          className={`h-[130px] w-full md:h-[180px] ${!p.is_available ? 'grayscale' : ''}`}
+        />
+        {!p.is_available
+          ? <span className="absolute left-2 top-2 rounded-full bg-[#8F8A82] px-2.5 py-0.5 text-[11px] text-white">Habis</span>
+          : p.badge
+            ? <span className="absolute left-2 top-2 rounded-full bg-pri-700 px-2.5 py-0.5 text-[11px] text-white">{p.badge}</span>
+            : null}
       </button>
-      <h3 className="mt-3 text-[14px] font-semibold leading-snug text-pri-900 md:text-[15px]">{p.name}</h3>
-      <p className="mt-1 line-clamp-2 text-xs text-muted">{p.description || (p.variants.length ? `Pilihan ${p.variant_label.toLowerCase()}: ${p.variants.map((v) => v.label).join(', ')}` : p.category_label)}</p>
+
+      <h3 className="mt-3 text-[14px] font-semibold leading-snug text-pri-900 md:text-[15px]">
+        {p.name}
+      </h3>
+
+      <p className="mt-1 line-clamp-2 text-xs text-muted">
+        {p.description || (p.variants.length
+          ? `Pilihan ${p.variant_label.toLowerCase()}: ${p.variants.map((v) => v.label).join(', ')}`
+          : p.category_label)}
+      </p>
+
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
-        <span className="text-[14px] font-semibold text-ink">{rupiah(p.price)}</span>
+        <span className="text-[14px] font-semibold text-ink">
+          {rupiah(p.price)}
+        </span>
+
         {disabled ? (
-          <button className="rounded-md bg-[#E4E0D8] px-3 py-[7px] text-[13px] text-[#8F8A82]" disabled>{!p.is_available ? 'Habis' : 'Tutup'}</button>
-        ) : inCart ? (
+          <button
+            className="rounded-md bg-[#E4E0D8] px-3 py-[7px] text-[13px] text-[#8F8A82]"
+            disabled
+          >
+            {!p.is_available ? 'Habis' : 'Tutup'}
+          </button>
+        ) : totalQty > 0 ? (
           <div className="flex items-center gap-2.5" aria-label={`Jumlah ${p.name}`}>
-            <button onClick={() => setQty(key, inCart.qty - 1)} className="grid size-[30px] place-items-center rounded-md bg-pri-700 text-white hover:bg-pri-900" aria-label={`Kurangi ${p.name}`}><Minus className="size-4" /></button>
-            <span className="min-w-4 text-center text-sm font-semibold">{inCart.qty}</span>
-            <button onClick={() => setQty(key, inCart.qty + 1)} className="grid size-[30px] place-items-center rounded-md bg-pri-700 text-white hover:bg-pri-900" aria-label={`Tambah ${p.name}`}><Plus className="size-4" /></button>
+            <button
+              onClick={() => setQty(lineKey(lastLine), lastLine.qty - 1)}
+              className="grid size-[30px] place-items-center rounded-md bg-pri-700 text-white hover:bg-pri-900"
+              aria-label={`Kurangi ${p.name}`}
+            >
+              <Minus className="size-4" />
+            </button>
+
+            <span className="min-w-4 text-center text-sm font-semibold">
+              {totalQty}
+            </span>
+
+            <button
+              onClick={() => addToCart({ ...lastLine, qty: 1 })}
+              className="grid size-[30px] place-items-center rounded-md bg-pri-700 text-white hover:bg-pri-900"
+              aria-label={`Tambah ${p.name}`}
+            >
+              <Plus className="size-4" />
+            </button>
           </div>
         ) : (
-          <button className="rounded-md bg-pri-700 px-3.5 py-[7px] text-[13px] font-medium text-white hover:bg-pri-900"
-            onClick={() => { if (quick) { addToCart({ ...quick, qty: 1 }); toast(`1× ${p.name} masuk keranjang`); } else onOpen(); }}>Beli</button>
+          <button
+            className="rounded-md bg-pri-700 px-3.5 py-[7px] text-[13px] font-medium text-white hover:bg-pri-900"
+            onClick={() => {
+              if (quick) {
+                addToCart({ ...quick, qty: 1 });
+                toast(`1× ${p.name} masuk keranjang`);
+              } else {
+                onOpen();
+              }
+            }}
+          >
+            Beli
+          </button>
         )}
       </div>
     </article>
@@ -107,6 +165,22 @@ export default function Home() {
   const { catalog, catalogError, loadCatalog, cartView } = useApp();
   const [params, setParams] = useSearchParams();
   const [sel, setSel] = useState(null);
+  const [heroIndex, setHeroIndex] = useState(0);
+  const heroImages = catalog?.settings?.hero_images || [];
+
+  useEffect(() => {
+    if (heroImages.length <= 1) {
+      setHeroIndex(0);
+      return;
+    }
+
+    const timer = setInterval(() => {
+      setHeroIndex((current) => (current + 1) % heroImages.length);
+    }, 3000);
+
+    return () => clearInterval(timer);
+  }, [heroImages.length]);
+
   const kat = params.get('kategori') || '';
   const q = (params.get('q') || '').trim().toLowerCase();
 
@@ -144,10 +218,46 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="grid h-[190px] w-full max-w-[450px] place-items-center md:h-[360px]">
-          {s.hero_url
-            ? <img src={mediaUrl(s.hero_url)} alt={`Menu pilihan ${s.cafe_name}`} className="size-full object-contain" />
-            : <div className="grid aspect-square h-full max-h-[300px] place-items-center rounded-full bg-pri-50"><span className="font-display text-7xl text-pink/40">N</span></div>}
+        <div className="flex w-full max-w-[450px] flex-col items-center gap-3">
+          <div className="grid h-[190px] w-full place-items-center md:h-[360px]">
+            {heroImages.length > 0 ? (
+              <img
+                key={heroImages[heroIndex]?.url}
+                src={mediaUrl(heroImages[heroIndex]?.url)}
+                alt={`Foto utama ${heroIndex + 1} NanaKoe`}
+                className="size-full object-contain"
+              />
+            ) : s.hero_url ? (
+              <img
+                src={mediaUrl(s.hero_url)}
+                alt={`Menu pilihan ${s.cafe_name}`}
+                className="size-full object-contain"
+              />
+            ) : (
+              <div className="grid aspect-square h-full max-h-[300px] place-items-center rounded-full bg-pri-50">
+                <span className="font-display text-7xl text-pink/40">N</span>
+              </div>
+            )}
+          </div>
+
+          {heroImages.length > 1 && (
+            <div className="flex items-center justify-center gap-2">
+              {heroImages.map((photo, index) => (
+                <button
+                  key={photo.url}
+                  type="button"
+                  onClick={() => setHeroIndex(index)}
+                  aria-label={`Tampilkan foto ${index + 1}`}
+                  aria-current={heroIndex === index ? 'true' : undefined}
+                  className={`h-2.5 rounded-full transition-all ${
+                    heroIndex === index
+                      ? 'w-6 bg-pri'
+                      : 'w-2.5 bg-pri/25 hover:bg-pri/50'
+                  }`}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
