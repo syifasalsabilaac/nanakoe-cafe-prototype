@@ -1,0 +1,32 @@
+menu_id,jenis_varian,varian,urutan
+chicken-ricebowl,saus,Teriyaki,1
+chicken-ricebowl,saus,Barbeque,2
+chicken-ricebowl,saus,Black Pepper,3
+mojito-sparkling,rasa,Lychee,1
+mojito-sparkling,rasa,Strawberry,2
+mojito-sparkling,rasa,Mango,3
+mojito-sparkling,rasa,Peach,4
+mojito-sparkling,rasa,Lemon,5
+mojito-sparkling,rasa,Magic Blue,6
+mojito-sparkling,rasa,Mix Berry,7
+romano-coffee,rasa,Sunkist,1
+romano-coffee,rasa,Peach,2
+romano-coffee,rasa,Strawberry,3
+romano-coffee,rasa,Mango,4
+romano-coffee,rasa,Lychee,5
+majestic-tea,rasa,Lychee,1
+majestic-tea,rasa,Strawberry,2
+majestic-tea,rasa,Mango,3
+majestic-tea,rasa,Lemon,4
+majestic-tea,rasa,Peach,5
+majestic-tea,rasa,Mix Berry,6
+artisan-tea,rasa,English Breakfast,1
+artisan-tea,rasa,Mango,2
+artisan-tea,rasa,Chamomile,3
+artisan-tea,rasa,Earl Grey,4
+artisan-tea,rasa,Green Tea,5
+tea-pot-sharing,rasa,English Breakfast,1
+tea-pot-sharing,rasa,Mango,2
+tea-pot-sharing,rasa,Chamomile,3
+tea-pot-sharing,rasa,Earl Grey,4
+tea-pot-sharing,rasa,Green Tea,5

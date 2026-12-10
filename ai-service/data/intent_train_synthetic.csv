@@ -1,0 +1,281 @@
+text,intent
+berapa harga mineral water?,tanya_produk
+Siomay ayam udang ada rasa apa aja,tanya_produk
+berapa harga biscoff coffee?,tanya_produk
+"min, berapa harga tea pot (sharing)",tanya_produk
+bisa tambah kerupuk udang? dong,tanya_produk
+"min, fresh cucumber enak ga",tanya_produk
+ada menu pedas?,tanya_produk
+kak harga vietnam drip brp kak,tanya_produk
+harga cireng brp kak,tanya_produk
+"min, menu paling murah apa",tanya_produk
+ada teh apa aja,tanya_produk
+"min, ada kopi apa aja",tanya_produk
+"min, yang paling enak apa ya",tanya_produk
+Ada snack apa aja,tanya_produk
+kak premium matcha ada yang dingin ga,tanya_produk
+bisa tambah saos mentai?,tanya_produk
+ada minuman yang ga terlalu manis? dong,tanya_produk
+"min, menu alpha coffee apa saja",tanya_produk
+kak menu paling murah apa,tanya_produk
+kak menu andalan apa,tanya_produk
+premium chocolate itu apa sih?,tanya_produk
+menu buat rame-rame apa,tanya_produk
+Rekomendasi kopi manis,tanya_produk
+kak ada kopi apa aja,tanya_produk
+makanan di bawah 30 ribu apa dong,tanya_produk
+brp harga truffle fries,tanya_produk
+kak ada makanan berat yang murah?,tanya_produk
+Bisa tambah nasi putih?,tanya_produk
+brp harga kopi klasik,tanya_produk
+doppio espresso harganya berapa,tanya_produk
+ada minuman yang ga terlalu manis?,tanya_produk
+kak menu buat rame-rame apa,tanya_produk
+thai tea itu apa sih,tanya_produk
+"min, menu classic coffee apa saja",tanya_produk
+minuman non kopi ada?,tanya_produk
+Harga nanakoe brp kak,tanya_produk
+nasi putih harganya berapa,tanya_produk
+mur regal harganya berapa,tanya_produk
+"min, add on nya apa saja",tanya_produk
+bisa tambah telur asin??,tanya_produk
+"min, menu rice bowl apa saja",tanya_produk
+biscoff coffee itu apa sih,tanya_produk
+ada teh apa aja dong,tanya_produk
+premium matcha enak ga?,tanya_produk
+minuman non kopi ada??,tanya_produk
+isi menu rice bowl apa aja kak,tanya_produk
+mojito sparkling harganya berapa,tanya_produk
+fresh avocado chocolate ada yang dingin ga dong,tanya_produk
+menu paling murah apa dong,tanya_produk
+ada menu pedas? dong,tanya_produk
+madu lemon enak ga?,tanya_produk
+menu main course apa saja,tanya_produk
+Premium chocolate harganya berapa,tanya_produk
+thai tea harganya brp,tanya_produk
+ada makanan berat yang murah? dong,tanya_produk
+isi menu main course apa aja kak dong,tanya_produk
+kak saos mentai harganya berapa,tanya_produk
+kak spicy crispy chicken cheese pakai apa aja,tanya_produk
+kak ada teh apa aja,tanya_produk
+berapa harga fresh avocado chocolate,tanya_produk
+kak add on nya apa saja,tanya_produk
+yang paling enak apa ya dong,tanya_produk
+"min, rekomendasi minuman segar dong",tanya_produk
+kak ada snack apa aja,tanya_produk
+add on nya apa saja,tanya_produk
+"saya mau yang ada ayamnya, apa ya?",tanya_produk
+bisa tambah extra shot espresso?,tanya_produk
+menu paling murah apa,tanya_produk
+bisa tambah mozzarella??,tanya_produk
+yang paling enak apa ya?,tanya_produk
+bisa wfa di sana?,info_cafe
+nomor whatsapp cafe brp,info_cafe
+"min, bisa transfer va?",info_cafe
+bisa wfa di sana??,info_cafe
+bisa bayar qris??,info_cafe
+bayar bisa pakai apa?,info_cafe
+kak ada sertifikat halal?,info_cafe
+"min, bayar bisa pakai apa",info_cafe
+alamatnya di mana?,info_cafe
+kak lokasi cafenya dimana kak,info_cafe
+bisa transfer va? dong,info_cafe
+instagram cafe apa,info_cafe
+bisa wfa di sana? dong,info_cafe
+"min, ongkirnya berapa",info_cafe
+bisa delivery? dong,info_cafe
+parkirnya luas? dong,info_cafe
+cafe deket mana dong,info_cafe
+ada sertifikat halal?,info_cafe
+alamatnya di mana dong,info_cafe
+"min, ada ruang meeting?",info_cafe
+bisa buat acara kantor??,info_cafe
+Ada wifi ga,info_cafe
+Nomor whatsapp cafe berapa,info_cafe
+bisa transfer va??,info_cafe
+ada ruang meeting?,info_cafe
+"min, cafe ini di surabaya mana",info_cafe
+ada ruang meeting??,info_cafe
+ongkirnya berapa?,info_cafe
+bisa bayar qris?,info_cafe
+parkirnya luas?,info_cafe
+bisa bayar qris? dong,info_cafe
+Bisa delivery?,info_cafe
+nomor whatsapp cafe berapa?,info_cafe
+kak bisa buat acara kantor?,info_cafe
+alamatnya di mana,info_cafe
+tutup jam berapa,info_cafe
+kak ongkirnya berapa,info_cafe
+kak bisa bayar qris?,info_cafe
+kak alamatnya di mana,info_cafe
+jam buka cafe kapan?,info_cafe
+"min, buka hari minggu ga",info_cafe
+kak sudah halal belum,info_cafe
+"min, jam buka cafe kapan",info_cafe
+kak nomor whatsapp cafe berapa,info_cafe
+bisa transfer va?,info_cafe
+jam buka cafe kapan dong,info_cafe
+ig nya apa dong,info_cafe
+"min, bisa delivery?",info_cafe
+kak bisa transfer va?,info_cafe
+instagram cafe apa?,info_cafe
+"min, tolong pesankan cireng",pemesanan
+"min, pesan 2 majestic tea ya",pemesanan
+cara pakai website ini gimana,pemesanan
+kak mau order buat besok,pemesanan
+bisa ganti jam ambil?,pemesanan
+mau batalin pesanan,pemesanan
+mau batalin pesanan dong,pemesanan
+cara order gimana,pemesanan
+saya sudah bayar tapi belum masuk?,pemesanan
+bisa pesan lewat chat ini? dong,pemesanan
+kak bisa pre order?,pemesanan
+Pesan 2 red velvet ya,pemesanan
+"min, mau pesan chicken ricebowl",pemesanan
+kak mau batalin pesanan,pemesanan
+kak mau checkout,pemesanan
+Tolong pesankan mineral water,pemesanan
+gimana cara bayar pesanan saya,pemesanan
+mau checkout dong,pemesanan
+status pesanan saya gimana?,pemesanan
+"min, pesan 2 nasi ayam woku ya",pemesanan
+pesan 2 choco coffee ya,pemesanan
+"min, bisa pesan lewat chat ini?",pemesanan
+kak refund gimana caranya,pemesanan
+refund gimana caranya,pemesanan
+bisa ambil sendiri?,pemesanan
+kak status pesanan saya gimana,pemesanan
+"min, saya sudah bayar tapi belum masuk",pemesanan
+pesan 2 sweet strawberry ya,pemesanan
+pesanan saya kok belum diproses dong,pemesanan
+bisa pesan lewat chat ini??,pemesanan
+kak pesan untuk 10 orang bisa?,pemesanan
+cara pakai website ini gimana dong,pemesanan
+"min, mau checkout",pemesanan
+pesanan saya sudah siap belum,pemesanan
+Saya sudah bayar tapi belum masuk,pemesanan
+Bisa pre order?,pemesanan
+"min, bisa ganti jam ambil?",pemesanan
+"min, bisa pre order?",pemesanan
+kak cara order gimana,pemesanan
+Bisa pesan lewat chat ini?,pemesanan
+pesan 2 aren coffee ya,pemesanan
+mau order buat besok?,pemesanan
+"min, status pesanan saya gimana",pemesanan
+"min, cara pakai website ini gimana",pemesanan
+Mau order buat besok,pemesanan
+kak porsinya sedikit,keluhan
+makanannya dingin,keluhan
+Pelayanannya jutek,keluhan
+kak rasanya beda dari biasanya,keluhan
+kak pelayanannya jutek,keluhan
+nunggunya lama sekali?,keluhan
+majestic tea saya basi,keluhan
+kok pesanan saya dibatalkan,keluhan
+kurirnya lama banget,keluhan
+saya dapat menu yang salah,keluhan
+japanese coffee nya kurang enak dong,keluhan
+coffee latte nya kurang enak,keluhan
+kak kok pesanan saya dibatalkan,keluhan
+"min, kurirnya lama banget",keluhan
+kecewa sama pelayanannya?,keluhan
+rasanya beda dari biasanya,keluhan
+"min, nunggunya lama sekali",keluhan
+aplikasinya error terus,keluhan
+pesanan belum sampai dari tadi,keluhan
+pesanan saya salah?,keluhan
+pesanan belum sampai dari tadi?,keluhan
+uang saya belum dikembalikan,keluhan
+Sweet strawberry nya kurang enak,keluhan
+kecewa sama pelayanannya,keluhan
+kak minumannya tumpah,keluhan
+"min, crispy beef ricebowl saya basi",keluhan
+porsinya sedikit,keluhan
+Kecewa banget hari ini,keluhan
+kecewa banget hari ini dong,keluhan
+minumannya tumpah dong,keluhan
+"min, minumannya tumpah",keluhan
+"min, kecewa banget hari ini",keluhan
+pelayanannya jutek?,keluhan
+"min, saya dapat menu yang salah",keluhan
+kurirnya lama banget dong,keluhan
+kurirnya lama banget?,keluhan
+makanannya dingin dong,keluhan
+spicy crispy chicken cheese saya basi dong,keluhan
+kak makanannya dingin,keluhan
+spicy crispy chicken cheese nya kurang enak,keluhan
+halo nanakoe?,sapaan
+Halo nanakoe,sapaan
+hai kak dong,sapaan
+Pagi kak,sapaan
+makasih ya,sapaan
+terima kasih,sapaan
+hai kak?,sapaan
+makasih ya dong,sapaan
+Hallo admin,sapaan
+selamat siang,sapaan
+met sore,sapaan
+selamat pagi dong,sapaan
+kak selamat malam,sapaan
+selamat malam,sapaan
+"min, assalamualaikum",sapaan
+oke siap dong,sapaan
+"min, permisi",sapaan
+thanks?,sapaan
+Permisi,sapaan
+terima kasih dong,sapaan
+oke siap,sapaan
+kak hallo admin,sapaan
+"min, selamat pagi",sapaan
+kak makasih ya,sapaan
+"min, thanks",sapaan
+selamat siang?,sapaan
+selamat pagi,sapaan
+pagi kak?,sapaan
+assalamualaikum,sapaan
+Thanks,sapaan
+apa itu machine learning?,di_luar_konteks
+cara coding python dong,di_luar_konteks
+berita hari ini apa?,di_luar_konteks
+"min, rekomendasi film bagus",di_luar_konteks
+translate ke bahasa inggris dong,di_luar_konteks
+cuaca hari ini gimana dong,di_luar_konteks
+jam brp sekarang di jepang,di_luar_konteks
+siapa presiden indonesia dong,di_luar_konteks
+kak berapa 2 tambah 2,di_luar_konteks
+kerjain pr matematika saya,di_luar_konteks
+"min, resep rendang gimana",di_luar_konteks
+cara bikin kopi di rumah,di_luar_konteks
+"min, cara coding python",di_luar_konteks
+jam berapa sekarang di jepang?,di_luar_konteks
+Cuaca hari ini gimana,di_luar_konteks
+kak berita hari ini apa,di_luar_konteks
+Kamu pakai model ai apa,di_luar_konteks
+berita hari ini apa,di_luar_konteks
+kak resep rendang gimana,di_luar_konteks
+siapa pemenang piala dunia?,di_luar_konteks
+bikinin puisi dong,di_luar_konteks
+"min, kerjain pr matematika saya",di_luar_konteks
+"min, harga bitcoin berapa",di_luar_konteks
+jelaskan teori relativitas,di_luar_konteks
+kerjain pr matematika saya dong,di_luar_konteks
+kak cafe lain yang murah di surabaya,di_luar_konteks
+kak buatkan caption instagram,di_luar_konteks
+kak cara bikin kopi di rumah,di_luar_konteks
+Jam berapa sekarang di jepang,di_luar_konteks
+harga bitcoin berapa dong,di_luar_konteks
+"min, siapa pemenang piala dunia",di_luar_konteks
+buatkan caption instagram,di_luar_konteks
+harga bitcoin brp,di_luar_konteks
+apa itu machine learning,di_luar_konteks
+Siapa pemenang piala dunia,di_luar_konteks
+kak rekomendasi film bagus,di_luar_konteks
+kak cuaca hari ini gimana,di_luar_konteks
+cafe lain yang murah di surabaya,di_luar_konteks
+cara bikin kopi di rumah?,di_luar_konteks
+Harga bitcoin berapa,di_luar_konteks
+cara coding python,di_luar_konteks
+siapa pemenang piala dunia dong,di_luar_konteks
+kak kamu pakai model ai apa,di_luar_konteks
+"min, cuaca hari ini gimana",di_luar_konteks
+rekomendasi hp murah dong,di_luar_konteks

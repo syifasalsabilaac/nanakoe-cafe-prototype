@@ -1,0 +1,18 @@
+{
+  "_sumber": "Menu NANAKOE (PDF dari cafe), Instagram @nanakoe_surabaya, dan hasil wawancara 26 Oktober 2026. Bagian bertanda PERLU_KONFIRMASI belum dikonfirmasi pihak cafe.",
+  "nama": "NANAKOE Cafe & Pastry",
+  "kota": "Surabaya",
+  "alamat": "Puri Indah Ketintang, SOHO 12, Jl. Ketintang Madya No.144, Surabaya",
+  "instagram": "@nanakoe_surabaya",
+  "sertifikat_halal": "Halal Indonesia ID35410024842030725",
+  "tagline": "Healthy vibes. Tasty life. No MSG.",
+  "jam_buka": "Setiap hari 09.00–20.00 WIB",
+  "fasilitas": ["Dine-in", "Ruang rapat (meeting room) untuk kebutuhan perusahaan", "Tempat kerja fleksibel (work from anywhere)"],
+  "kanal_pemesanan": {
+    "website": "Pickup di cafe atau delivery. Pembayaran menu lewat QRIS atau Virtual Account di website.",
+    "delivery": "Kurir dipesankan oleh cafe. Ongkir ditanggung pelanggan, dibayar COD ke kurir, besarannya dikonfirmasi admin via WhatsApp.",
+    "pihak_ketiga": "GoFood (tercantum di menu)"
+  },
+  "pembatalan": "Jika cafe membatalkan pesanan yang sudah dibayar, refund diproses di luar sistem melalui WhatsApp.",
+  "whatsapp": "PERLU_KONFIRMASI"
+}
