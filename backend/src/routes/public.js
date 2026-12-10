@@ -46,15 +46,26 @@ r.get('/auth/me', (req, res) => res.json({ data: publicUser(req.user) }));
 
 /* ---------------- Katalog (publik) ---------------- */
 const PUBLIC_SETTINGS = ['store_open', 'cafe_name', 'tagline', 'address', 'hours_text', 'whatsapp', 'instagram', 'halal', 'logo_id', 'hero_id'];
+
 async function publicSettings() {
   const s = await db.getSettings();
   const out = Object.fromEntries(PUBLIC_SETTINGS.map((k) => [k, s[k] || '']));
+
   out.store_open = s.store_open === '1';
   out.open_now = isOpenNow(s);
   out.open_time = s.open_time;
   out.close_time = s.close_time;
   out.logo_url = s.logo_id ? `/api/v1/media/${s.logo_id}` : null;
   out.hero_url = s.hero_id ? `/api/v1/media/${s.hero_id}` : null;
+
+  // Mengambil maksimal 3 foto utama beranda.
+  out.hero_images = (s.hero_ids || '')
+    .split(',')
+    .filter(Boolean)
+    .map((id) => ({
+      url: `/api/v1/media/${id}`
+    }));
+
   return out;
 }
 
