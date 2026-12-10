@@ -50,12 +50,33 @@ async function saveImages(req, existingSourceId) {
   if (!sourceId) throw bad('Foto asli wajib dikirim pada unggahan pertama.');
   return { imageId, sourceId, crop: JSON.stringify(value) };
 }
+
 /** Hapus media yang sudah tidak dipakai di mana pun. */
 async function cleanupMedia() {
   const s = await db.getSettings();
-  const keep = [s.logo_id, s.logo_source_id, s.hero_id, s.hero_source_id].filter(Boolean).map(Number);
-  await db.run(`DELETE FROM media WHERE id NOT IN (SELECT image_id FROM products WHERE image_id IS NOT NULL UNION SELECT image_source_id FROM products WHERE image_source_id IS NOT NULL)
-    ${keep.length ? `AND id NOT IN (${keep.map(() => '?').join(',')})` : ''}`, keep);
+
+  const keep = [
+    s.logo_id,
+    s.logo_source_id,
+    s.hero_id,
+    s.hero_source_id,
+    ...(s.hero_ids || '').split(','),
+    ...(s.hero_source_ids || '').split(',')
+  ]
+    .filter(Boolean)
+    .map(Number)
+    .filter((id) => Number.isInteger(id) && id > 0);
+
+  await db.run(
+    `DELETE FROM media
+     WHERE id NOT IN (
+       SELECT image_id FROM products WHERE image_id IS NOT NULL
+       UNION
+       SELECT image_source_id FROM products WHERE image_source_id IS NOT NULL
+     )
+     ${keep.length ? `AND id NOT IN (${keep.map(() => '?').join(',')})` : ''}`,
+    keep
+  );
 }
 
 /* ---------------- Pesanan ---------------- */
@@ -120,8 +141,41 @@ r.put('/admin/store', validate(Joi.object({ open: Joi.boolean().required() })), 
 
 r.get('/admin/settings', asyncH(async (req, res) => {
   const s = await db.getSettings();
-  const media = (k) => (s[`${k}_id`] ? { url: `/api/v1/media/${s[`${k}_id`]}`, source_url: s[`${k}_source_id`] ? `/api/v1/media/${s[`${k}_source_id`]}` : null, crop: s[`${k}_crop`] ? JSON.parse(s[`${k}_crop`]) : null } : null);
-  res.json({ data: { ...s, store_open: s.store_open === '1', logo: media('logo'), hero: media('hero') } });
+
+  const media = (k) => (
+    s[`${k}_id`]
+      ? {
+          url: `/api/v1/media/${s[`${k}_id`]}`,
+          source_url: s[`${k}_source_id`]
+            ? `/api/v1/media/${s[`${k}_source_id`]}`
+            : null,
+          crop: s[`${k}_crop`] ? JSON.parse(s[`${k}_crop`]) : null
+        }
+      : null
+  );
+
+  const heroImages = (s.hero_ids || '')
+    .split(',')
+    .filter(Boolean)
+    .map((id, i) => ({
+      url: `/api/v1/media/${id}`,
+      source_url: (s.hero_source_ids || '').split(',')[i]
+        ? `/api/v1/media/${(s.hero_source_ids || '').split(',')[i]}`
+        : null,
+      crop: (s.hero_crops || '').split('|')[i]
+        ? JSON.parse((s.hero_crops || '').split('|')[i])
+        : null
+    }));
+
+  res.json({
+    data: {
+      ...s,
+      store_open: s.store_open === '1',
+      logo: media('logo'),
+      hero: media('hero'),
+      hero_images: heroImages
+    }
+  });
 }));
 
 r.put('/admin/settings', validate(Joi.object({
@@ -144,17 +198,77 @@ r.put('/admin/settings', validate(Joi.object({
 
 r.post('/admin/settings/image/:slot', upload.fields([{ name: 'image', maxCount: 1 }, { name: 'source', maxCount: 1 }]), asyncH(async (req, res) => {
   const slot = req.params.slot;
+  const isHero = slot === 'hero';
   if (!['logo', 'hero'].includes(slot)) throw notFound();
+
   const s = await db.getSettings();
-  const keepSource = req.files && req.files.source ? null : s[`${slot}_source_id`];
-  const saved = await saveImages(req, keepSource);
-  await db.setSetting(`${slot}_id`, saved.imageId); await db.setSetting(`${slot}_source_id`, saved.sourceId); await db.setSetting(`${slot}_crop`, saved.crop);
+
+  // Logo tetap menggunakan satu gambar seperti sebelumnya.
+  if (slot === 'logo') {
+    const keepSource = req.files && req.files.source ? null : s.logo_source_id;
+    const saved = await saveImages(req, keepSource);
+
+    await db.setSetting('logo_id', saved.imageId);
+    await db.setSetting('logo_source_id', saved.sourceId);
+    await db.setSetting('logo_crop', saved.crop);
+
+    await cleanupMedia();
+    return res.json({ data: { url: `/api/v1/media/${saved.imageId}` } });
+  }
+
+  // Hero menyimpan maksimal 3 gambar.
+  const ids = (s.hero_ids || '').split(',').filter(Boolean);
+  const sources = (s.hero_source_ids || '').split(',');
+  const crops = (s.hero_crops || '').split('|');
+
+  if (ids.length >= 3) {
+    throw Object.assign(new Error('Maksimal 3 foto utama beranda.'), { status: 400 });
+  }
+
+  const saved = await saveImages(req, null);
+
+  ids.push(String(saved.imageId));
+  sources.push(saved.sourceId ? String(saved.sourceId) : '');
+  crops.push(saved.crop ? JSON.stringify(saved.crop) : '');
+
+  await db.setSetting('hero_ids', ids.join(','));
+  await db.setSetting('hero_source_ids', sources.join(','));
+  await db.setSetting('hero_crops', crops.join('|'));
+
   await cleanupMedia();
   res.json({ data: { url: `/api/v1/media/${saved.imageId}` } });
 }));
+
 r.delete('/admin/settings/image/:slot', asyncH(async (req, res) => {
-  if (!['logo', 'hero'].includes(req.params.slot)) throw notFound();
-  for (const k of ['id', 'source_id', 'crop']) await db.setSetting(`${req.params.slot}_${k}`, '');
+  const slot = req.params.slot;
+
+  if (!['logo', 'hero'].includes(slot)) throw notFound();
+
+  if (slot === 'logo') {
+    for (const k of ['id', 'source_id', 'crop']) {
+      await db.setSetting(`logo_${k}`, '');
+    }
+  } else {
+    const s = await db.getSettings();
+    const index = Number(req.query.index);
+
+    const ids = (s.hero_ids || '').split(',').filter(Boolean);
+    const sources = (s.hero_source_ids || '').split(',');
+    const crops = (s.hero_crops || '').split('|');
+
+    if (!Number.isInteger(index) || index < 0 || index >= ids.length) {
+      throw notFound();
+    }
+
+    ids.splice(index, 1);
+    sources.splice(index, 1);
+    crops.splice(index, 1);
+
+    await db.setSetting('hero_ids', ids.join(','));
+    await db.setSetting('hero_source_ids', sources.join(','));
+    await db.setSetting('hero_crops', crops.join('|'));
+  }
+
   await cleanupMedia();
   res.json({ data: { ok: true } });
 }));
