@@ -123,12 +123,64 @@ Catatan Render gratis: layanan tidur setelah tidak dipakai, request pertama bisa
 - Pengujian otomatis: 14 tes API (`backend/tests`)
 
 **Gen AI / AI Engineer**
-- Klasifikasi intent: 3 model dibandingkan (Logistic Regression, char-SVM, Naive Bayes), pemilihan lewat cross-validation → `ai-service/reports/model_comparison.md`
-- Retrieval menu (TF-IDF) sebagai konteks — "RAG ringan" → `ai-service/app/knowledge.py`
-- Integrasi LLM Gemini dengan prompt + few-shot, fallback tanpa LLM → `ai-service/app/engine.py`
-- Evaluasi chatbot + uji pertanyaan di luar konteks → `ai-service/reports/chatbot_evaluation.md`
-- API terpisah (FastAPI) + tes → `ai-service/app/main.py`, `ai-service/tests/`
-- Riwayat chat & intent disimpan untuk analisis → tabel `chat_messages`
+
+Pelanggan menanyakan menu melalui WhatsApp dengan istilah yang beragam. Misalnya, “minuman segar non-kopi” membutuhkan rekomendasi, sedangkan “saya kecewa pesanan dibatalkan tanpa kabar” memerlukan penanganan keluhan. Model mengidentifikasi maksud pertanyaan agar asisten dapat memilih alur jawaban dan mengambil informasi dari katalog kafe. Pelanggan tetap membuat pesanan melalui fitur pemesanan website. Model mengidentifikasi maksud pertanyaan agar asisten dapat memilih alur jawaban dan mengambil informasi dari katalog kafe. Pelanggan tetap membuat pesanan melalui fitur pemesanan website.
+
+### Data dan persiapan
+
+Tim Data Science mengolah katalog NANAKOE menjadi [basis pengetahuan](data-science/data/clean/knowledge_base.json) berisi 49 menu utama, varian dan tambahan. [Layanan AI](ai-service/app/knowledge.py) membaca katalog backend melalui `CATALOG_URL` jika tersedia dan menggunakan [salinan data lokal](ai-service/data/knowledge_base.json) sebagai cadangan.
+
+Tim membuat [280 kalimat latih sintetis](ai-service/data/intent_train_synthetic.csv) dari [templat dan nama menu](ai-service/scripts/make_dataset.py). Tim menulis [54 kalimat uji](ai-service/data/intent_test_manual.csv) secara manual. [Normalisasi](ai-service/app/preprocess.py) menyamakan huruf, ejaan dan singkatan, termasuk “30rb” menjadi “30 ribu”. Skrip pelatihan memeriksa kesamaan kalimat setelah normalisasi antara kedua set sebelum membentuk fitur TF-IDF.
+
+| Intent | Latih | Uji |
+|---|---:|---:|
+| tanya_produk | 70 | 12 |
+| info_cafe | 50 | 10 |
+| pemesanan | 45 | 8 |
+| di_luar_konteks | 45 | 10 |
+| keluhan | 40 | 8 |
+| sapaan | 30 | 6 |
+| **Total** | **280** | **54** |
+
+Kelas terbesar memiliki 70 contoh dan kelas terkecil 30. Regresi logistik dan Linear SVM memakai `class_weight="balanced"` agar contoh dari kelas yang lebih jarang mendapat bobot lebih besar. Validasi silang berstrata menjaga proporsi kelas pada tiap lipatan. Data latih sintetis masih membatasi variasi bahasa yang dipelajari model.
+
+### Perbandingan dan pemilihan model
+
+| Konfigurasi | Akurasi validasi silang | Macro-F1 validasi silang | Akurasi uji | Macro-F1 uji |
+|---|---:|---:|---:|---:|
+| TF-IDF kata + Logistic Regression | 0,914 | 0,919 | 0,741 | 0,745 |
+| TF-IDF karakter + Linear SVM | 0,946 | **0,948** | **0,759** | **0,771** |
+| TF-IDF kata + Multinomial Naive Bayes | 0,911 | 0,914 | 0,685 | 0,683 |
+
+Tim memilih Linear SVM berdasarkan macro-F1 tertinggi pada validasi silang lima lipatan di data latih. Macro-F1 memberi bobot yang sama pada setiap kelas. Tim menggunakan data uji manual untuk mengukur kemampuan klasifikasi pada kalimat baru. Kelas keluhan mencatat F1 terendah, yaitu 0,545. Lihat [skrip pelatihan](ai-service/scripts/train_intent.py) dan [laporan per kelas](ai-service/reports/model_comparison.md).
+
+### Cara kerja dan evaluasi chatbot
+
+[Mesin jawaban](ai-service/app/engine.py) menggabungkan prediksi intent dengan aturan dan pencarian TF-IDF berdasarkan cosine similarity. Sistem menangani sapaan, pemesanan, keluhan dan pertanyaan di luar konteks dengan aturan. Untuk pertanyaan produk atau informasi kafe, Gemini dapat menyusun jawaban menggunakan data menu, instruksi terstruktur dan tiga contoh percakapan. Saat panggilan Gemini gagal, asisten menggunakan jawaban cadangan dari data kafe.
+
+[Evaluasi otomatis](ai-service/scripts/evaluate_chatbot.py) memakai [pertanyaan dari tim Data Science](data-science/data/clean/chatbot_questions_split.csv) yang juga tersedia di [folder AI](ai-service/data/chatbot_questions_split.csv). Pada mode fallback, jawaban memenuhi kunci untuk 9 dari 9 pertanyaan uji dan 23 dari 23 pertanyaan pengembangan yang dapat dinilai. Dua pertanyaan di tiap set tanpa kunci memerlukan pemeriksaan manual. Dari [12 pertanyaan di luar konteks](ai-service/data/out_of_context_test.csv), chatbot menolak 9 (75%). Tiga pertanyaan masih memicu rekomendasi menu yang tidak relevan. Tim memakai [set pengembangan terpisah](ai-service/data/out_of_context_dev.csv) untuk memperbaiki aturan. [Laporan chatbot](ai-service/reports/chatbot_evaluation.md) hanya memuat hasil kuantitatif fallback.
+
+### Integrasi dan cara memeriksa
+
+[Antarmuka](frontend/src/components/ChatWidget.jsx) memanggil `POST /api/v1/chat`. [Backend Express](backend/src/routes/chat.js) meneruskan pesan ke `POST /v1/chat` di [FastAPI](ai-service/app/main.py). Respons menyertakan `source` yang membedakan `rule`, `fallback` dan `gemini`. Backend menyimpan sumber jawaban dan intent di tabel `chat_messages`. Backend mengembalikan 503 dengan pesan untuk pelanggan jika layanan AI tidak dapat dijangkau.
+
+Saat layanan lokal berjalan, buka [Swagger UI](http://localhost:8000/docs) atau [OpenAPI](http://localhost:8000/openapi.json). Gunakan `GET /health` untuk memeriksa status, `POST /v1/intent` untuk prediksi kelas, dan `POST /v1/chat` untuk jawaban. Contoh isi permintaan chat adalah `{"message":"Minuman segar non-kopi"}`. Nilai `gemini` pada health menunjukkan ketersediaan konfigurasi. Periksa `source` pada respons untuk mengetahui jalur yang benar-benar menjawab.
+
+Dari folder `ai-service` setelah instalasi dependensi, jalankan perintah berikut untuk mereproduksi pelatihan, pengujian dan evaluasi. Pelatihan serta evaluasi menulis ulang model dan laporan di salinan kerja. Untuk mengulang evaluasi fallback saja, gunakan lingkungan tanpa GEMINI_API_KEY.
+
+```sh
+python scripts/train_intent.py
+python -m pytest -q
+python scripts/evaluate_chatbot.py
+```
+
+### Sumber API dan pustaka
+
+- [Gemini API](https://ai.google.dev/gemini-api/docs) untuk penyusunan jawaban generatif.
+- [FastAPI](https://fastapi.tiangolo.com/), [Uvicorn](https://www.uvicorn.org/) dan [Pydantic](https://docs.pydantic.dev/) untuk layanan REST dan validasi data.
+- [scikit-learn](https://scikit-learn.org/) dan [joblib](https://joblib.readthedocs.io/) untuk TF-IDF, klasifikasi, evaluasi dan penyimpanan model.
+- [HTTPX](https://www.python-httpx.org/) untuk permintaan katalog dan Gemini, serta [pytest](https://docs.pytest.org/) untuk [tes API](ai-service/tests/test_api.py).
+- [Daftar dependensi](ai-service/requirements.txt) dan [kontrak API aplikasi](docs/API.md).
 
 **Data Science**
 - Pembersihan data menu dari PDF → `data-science/data/clean/`
